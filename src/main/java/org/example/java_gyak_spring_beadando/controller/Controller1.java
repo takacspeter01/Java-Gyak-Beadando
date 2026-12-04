@@ -1,6 +1,8 @@
 package org.example.java_gyak_spring_beadando.controller;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+
 @Controller
 public class Controller1 {
     @GetMapping("/")

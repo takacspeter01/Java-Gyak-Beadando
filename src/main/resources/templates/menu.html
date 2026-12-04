@@ -4,27 +4,27 @@
 <body>
 <nav th:fragment="menu">
     <ul>
-        <li><a th:href="@{/}">Home</a></li>
+        <!-- Mindenki (vagy bejelentkezett + nem bejelentkezett) látja -->
+        <li><a th:href="@{/}">Főoldal</a></li>
+        <li><a th:href="@{/database}">Adatbázis</a></li>
+        <li><a th:href="@{/contact}">Kapcsolat</a></li>
+        <li><a th:href="@{/diagram}">Diagram</a></li>
+        <li><a th:href="@{/rest}">REST</a></li>
 
-        <li sec:authorize="isAuthenticated()">
-            <a th:href="@{/user}">User</a>
-        </li>
+        <!-- Csak nem bejelentkezett látogató -->
+        <li sec:authorize="isAnonymous()"><a th:href="@{/login}">Login</a></li>
+        <li sec:authorize="isAnonymous()"><a th:href="@{/register}">Regisztráció</a></li>
 
-        <li sec:authorize="hasRole('ADMIN')">
-            <a th:href="@{/admin}">Admin</a>
-        </li>
+        <!-- Regisztrált látogató (és admin) -->
+        <li sec:authorize="hasAnyRole('USER', 'ADMIN')"><a th:href="@{/messages}">Üzenetek</a></li>
 
-        <li sec:authorize="isAnonymous()">
-            <a th:href="@{/register}">Register</a>
-        </li>
+        <!-- Csak admin -->
+        <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/crud}">CRUD</a></li>
 
-        <li sec:authorize="isAnonymous()">
-            <a th:href="@{/login}">Login</a>
-        </li>
-
+        <!-- Bejelentkezett felhasználóknak -->
         <li sec:authorize="isAuthenticated()">
             <form th:action="@{/logout}" method="post" style="display: inline;">
-                <button type="submit">Logout</button>
+                <button type="submit">Kijelentkezés</button>
             </form>
         </li>
     </ul>

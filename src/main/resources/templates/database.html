@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <title>Adatbázis</title>
+    <link rel="stylesheet" th:href="@{/assets/css/main.css}">
+    <noscript><link rel="stylesheet" th:href="@{/assets/css/noscript.css}"></noscript>
+    <style>
+        #main article {
+            width: 95vw !important;
+            max-width: 1450px !important;
+            padding: 2.5rem 2rem !important;
+        }
+        #main table th,
+        #main table td {
+            padding: 0.45rem 0.55rem;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body class="is-preload">
+
+<div id="wrapper">
+
+    <header id="header">
+        <div class="content">
+            <div class="inner">
+                <h1>Adatbázis</h1>
+                <p>ReNew Kft. – Notebook adatbázis (Gépek, Processzorok, Operációs rendszerek)</p>
+            </div>
+        </div>
+        <nav th:replace="~{menu :: menu}"></nav>
+    </header>
+
+    <div id="main" style="display: block;">
+
+        <article id="db-content" class="active" style="display: block;">
+            <h2>Gépek (<span th:text="${#lists.size(gepek)}">0</span>)</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Gyártó</th>
+                        <th>Típus</th>
+                        <th>Kijelző</th>
+                        <th>Memória (MiB)</th>
+                        <th>Merevlemez (GB)</th>
+                        <th>Videovezérlő</th>
+                        <th>Ár</th>
+                        <th>Processzor</th>
+                        <th>Operációs rendszer</th>
+                        <th>Db</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="g : ${gepek}">
+                        <td th:text="${g.id}"></td>
+                        <td th:text="${g.gyarto}"></td>
+                        <td th:text="${g.tipus}"></td>
+                        <td th:text="${g.kijelzo}"></td>
+                        <td th:text="${g.memoria}"></td>
+                        <td th:text="${g.merevlemez}"></td>
+                        <td th:text="${g.videovezerlo}"></td>
+                        <td th:text="${g.ar}"></td>
+                        <td th:text="${g.processzor != null ? g.processzor.gyarto + ' ' + g.processzor.tipus : '-'}"></td>
+                        <td th:text="${g.oprendszer != null ? g.oprendszer.nev : '-'}"></td>
+                        <td th:text="${g.db}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Processzorok (<span th:text="${#lists.size(processzorok)}">0</span>)</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Gyártó</th>
+                        <th>Típus</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="p : ${processzorok}">
+                        <td th:text="${p.id}"></td>
+                        <td th:text="${p.gyarto}"></td>
+                        <td th:text="${p.tipus}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Operációs rendszerek (<span th:text="${#lists.size(oprendszerek)}">0</span>)</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Név</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="op : ${oprendszerek}">
+                        <td th:text="${op.id}"></td>
+                        <td th:text="${op.nev}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+    </div>
+
+    <footer id="footer">
+        <p class="copyright"> Takács Péter OE09T3 - Csizik Dávid IVHVX8</a>.</p>
+    </footer>
+
+</div>
+
+<div id="bg"></div>
+
+<script th:src="@{/assets/js/jquery.min.js}"></script>
+<script th:src="@{/assets/js/browser.min.js}"></script>
+<script th:src="@{/assets/js/breakpoints.min.js}"></script>
+<script th:src="@{/assets/js/util.js}"></script>
+<script th:src="@{/assets/js/main.js}"></script>
+<script>
+    window.addEventListener("load", function () {
+        const mainEl = document.getElementById("main");
+        const artEl = document.getElementById("db-content");
+        if (mainEl) mainEl.style.display = "block";
+        if (artEl) {
+            artEl.classList.add("active");
+            artEl.style.display = "block";
+        }
+    });
+</script>
+
+<div th:replace="~{fragments/back-to-top-button :: backToTop}"></div>
+</body>
+</html>

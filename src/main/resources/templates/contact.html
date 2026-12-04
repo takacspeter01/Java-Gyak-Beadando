@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <title>Kapcsolat</title>
+    <link rel="stylesheet" th:href="@{/assets/css/main.css}">
+    <noscript><link rel="stylesheet" th:href="@{/assets/css/noscript.css}"></noscript>
+    <style>
+        #main article .close { display: none; }
+        .field-error {
+            color: #ff8a8a;
+            font-size: 0.8rem;
+            margin-top: 0.35rem;
+        }
+        .alert-success {
+            border: solid 1px rgba(120, 220, 150, 0.5);
+            background-color: rgba(120, 220, 150, 0.12);
+            padding: 0.8rem 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body class="is-preload">
+
+<div id="wrapper">
+
+    <header id="header">
+        <div class="content">
+            <div class="inner">
+                <h1>Kapcsolat</h1>
+                <p>Üzenet küldése a ReNew Kft. oldal tulajdonosának</p>
+            </div>
+        </div>
+        <nav th:replace="~{menu :: menu}"></nav>
+    </header>
+
+    <div id="main" style="display: block;">
+        <article id="contact-content" class="active" style="display: block;">
+            <h2 class="major">Kapcsolatfelvétel</h2>
+
+            <div th:if="${successMessage}" class="alert-success" th:text="${successMessage}"></div>
+
+            <form th:action="@{/contact}" th:object="${kapcsolatUzenet}" method="post">
+                <div class="fields">
+                    <div class="field half">
+                        <label for="nev">Név</label>
+                        <input type="text" id="nev" th:field="*{nev}" placeholder="Teljes név">
+                        <div class="field-error" th:if="${#fields.hasErrors('nev')}" th:errors="*{nev}"></div>
+                    </div>
+
+                    <div class="field half">
+                        <label for="email">E-mail cím</label>
+                        <input type="email" id="email" th:field="*{email}" placeholder="pelda@email.hu">
+                        <div class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="targy">Tárgy</label>
+                        <input type="text" id="targy" th:field="*{targy}" placeholder="Üzenet tárgya">
+                        <div class="field-error" th:if="${#fields.hasErrors('targy')}" th:errors="*{targy}"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="uzenet">Üzenet</label>
+                        <textarea id="uzenet" rows="5" th:field="*{uzenet}" placeholder="Írd le az üzeneted..."></textarea>
+                        <div class="field-error" th:if="${#fields.hasErrors('uzenet')}" th:errors="*{uzenet}"></div>
+                    </div>
+                </div>
+
+                <ul class="actions">
+                    <li><input type="submit" value="Üzenet küldése" class="primary"></li>
+                    <li><input type="reset" value="Törlés"></li>
+                </ul>
+            </form>
+        </article>
+    </div>
+
+    <footer id="footer">
+        <p class="copyright"> Takács Péter OE09T3 - Csizik Dávid IVHVX8</a>.</p>
+    </footer>
+
+</div>
+
+<div id="bg"></div>
+
+<script th:src="@{/assets/js/jquery.min.js}"></script>
+<script th:src="@{/assets/js/browser.min.js}"></script>
+<script th:src="@{/assets/js/breakpoints.min.js}"></script>
+<script th:src="@{/assets/js/util.js}"></script>
+<script th:src="@{/assets/js/main.js}"></script>
+<script>
+    window.addEventListener("load", function () {
+        const mainEl = document.getElementById("main");
+        const artEl = document.getElementById("contact-content");
+        if (mainEl) mainEl.style.display = "block";
+        if (artEl) {
+            artEl.classList.add("active");
+            artEl.style.display = "block";
+        }
+    });
+</script>
+
+<div th:replace="~{fragments/back-to-top-button :: backToTop}"></div>
+</body>
+</html>

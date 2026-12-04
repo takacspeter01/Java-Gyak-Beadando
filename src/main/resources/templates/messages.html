@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <title>Üzenetek</title>
+    <link rel="stylesheet" th:href="@{/assets/css/main.css}">
+    <noscript><link rel="stylesheet" th:href="@{/assets/css/noscript.css}"></noscript>
+    <style>
+        #main article {
+            width: 95vw !important;
+            max-width: 1350px !important;
+            padding: 2.5rem 2rem !important;
+        }
+        #main article .close { display: none; }
+        #main table th,
+        #main table td {
+            padding: 0.5rem 0.65rem;
+            font-size: 0.85rem;
+            vertical-align: top;
+        }
+        .msg-body {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+    </style>
+</head>
+<body class="is-preload">
+
+<div id="wrapper">
+
+    <header id="header">
+        <div class="content">
+            <div class="inner">
+                <h1>Üzenetek</h1>
+                <p>Beérkezett kapcsolatfelvételi üzenetek fordított időrendben</p>
+            </div>
+        </div>
+        <nav th:replace="~{menu :: menu}"></nav>
+    </header>
+
+    <div id="main" style="display: block;">
+        <article id="messages-content" class="active" style="display: block;">
+            <h2 class="major">Üzenetek (<span th:text="${#lists.size(uzenetek)}">0</span>)</h2>
+
+            <p th:if="${#lists.isEmpty(uzenetek)}">Még nem érkezett üzenet az adatbázisba.</p>
+
+            <div class="table-wrapper" th:if="${!#lists.isEmpty(uzenetek)}">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Küldés ideje</th>
+                        <th>Név</th>
+                        <th>E-mail cím</th>
+                        <th>Tárgy</th>
+                        <th>Üzenet</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="u : ${uzenetek}">
+                        <td th:text="${u.kuldveEkkor != null ? #temporals.format(u.kuldveEkkor, 'yyyy.MM.dd. HH:mm:ss') : '-'}"></td>
+                        <td th:text="${u.nev}"></td>
+                        <td th:text="${u.email}"></td>
+                        <td th:text="${u.targy}"></td>
+                        <td class="msg-body" th:text="${u.uzenet}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    </div>
+
+    <footer id="footer">
+        <p class="copyright">Takács Péter OE09T3 - Csizik Dávid IVHVX8.</p>
+    </footer>
+
+</div>
+
+<div id="bg"></div>
+
+<script th:src="@{/assets/js/jquery.min.js}"></script>
+<script th:src="@{/assets/js/browser.min.js}"></script>
+<script th:src="@{/assets/js/breakpoints.min.js}"></script>
+<script th:src="@{/assets/js/util.js}"></script>
+<script th:src="@{/assets/js/main.js}"></script>
+<script>
+    window.addEventListener("load", function () {
+        const mainEl = document.getElementById("main");
+        const artEl = document.getElementById("messages-content");
+        if (mainEl) mainEl.style.display = "block";
+        if (artEl) {
+            artEl.classList.add("active");
+            artEl.style.display = "block";
+        }
+    });
+</script>
+
+<div th:replace="~{fragments/back-to-top-button :: backToTop}"></div>
+</body>
+</html>
