@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/assets/css/main.css}">
+    <noscript><link rel="stylesheet" th:href="@{/assets/css/noscript.css}"></noscript>
+</head>
+<body class="is-preload">
+
+<div id="wrapper">
+
+    <header id="header">
+        <div class="content">
+            <div class="inner">
+                <h1>Login</h1>
+
+                <div th:if="${param.registered}" style="color: #7ee081; margin-bottom: 1em;">
+                    Successful registration! You can log in.
+                </div>
+                <div th:if="${param.error}" style="color: #ff7b7b; margin-bottom: 1em;">
+                    Incorrect username or password!
+                </div>
+
+                <form th:action="@{/login}" method="post">
+                    <div class="fields">
+                        <div class="field">
+                            <label for="username">Username</label>
+                            <input type="text" name="username" id="username" required>
+                        </div>
+                        <div class="field">
+                            <label for="password">Password</label>
+                            <input type="password" name="password" id="password" required>
+                        </div>
+                    </div>
+                    <ul class="actions">
+                        <li><button type="submit" class="primary">Login</button></li>
+                    </ul>
+                </form>
+            </div>
+        </div>
+        <nav th:replace="~{menu :: menu}"></nav>
+    </header>
+
+    <footer id="footer">
+        <p class="copyright"> Takács Péter OE09T3 - Csizik Dávid IVHVX8</a>.</p>
+    </footer>
+
+</div>
+
+<div id="bg"></div>
+
+<script th:src="@{/assets/js/jquery.min.js}"></script>
+<script th:src="@{/assets/js/browser.min.js}"></script>
+<script th:src="@{/assets/js/breakpoints.min.js}"></script>
+<script th:src="@{/assets/js/util.js}"></script>
+<script th:src="@{/assets/js/main.js}"></script>
+</body>
+</html>
