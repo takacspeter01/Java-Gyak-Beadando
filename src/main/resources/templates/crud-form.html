@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Notebook szerkesztése</title>
+
+    <link rel="stylesheet"
+          th:href="@{/assets/css/main.css}">
+
+    <noscript>
+        <link rel="stylesheet"
+              th:href="@{/assets/css/noscript.css}">
+    </noscript>
+
+    <style>
+        #main article {
+            width: 90vw !important;
+            max-width: 850px !important;
+        }
+
+        select option {
+            background-color: #242830;
+            color: white;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            height: 2.75rem;
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            border-radius: 4px;
+            padding: 0 1rem;
+        }
+    </style>
+</head>
+
+<body class="is-preload">
+
+<div id="wrapper">
+
+    <header id="header">
+        <div class="content">
+            <div class="inner">
+                <h1>CRUD</h1>
+                <p>ReNew Kft. – Notebook kezelése</p>
+            </div>
+        </div>
+
+        <nav th:replace="~{menu :: menu}"></nav>
+    </header>
+
+    <div id="main" style="display: block;">
+
+        <article id="form-content"
+                 class="active"
+                 style="display: block;">
+
+            <h2 th:text="${gep.id == null
+                ? 'Új notebook hozzáadása'
+                : 'Notebook szerkesztése'}">
+            </h2>
+
+            <form th:action="@{/crud/save}"
+                  th:object="${gep}"
+                  method="post">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="fields">
+
+                    <div class="field half">
+                        <label for="gyarto">Gyártó</label>
+                        <input type="text"
+                               th:field="*{gyarto}"
+                               required>
+                    </div>
+
+                    <div class="field half">
+                        <label for="tipus">Típus</label>
+                        <input type="text"
+                               th:field="*{tipus}"
+                               required>
+                    </div>
+
+                    <div class="field half">
+                        <label for="kijelzo">Kijelző (col)</label>
+                        <input type="number"
+                               th:field="*{kijelzo}"
+                               step="0.1"
+                               min="1"
+                               required>
+                    </div>
+
+                    <div class="field half">
+                        <label for="memoria">Memória (MiB)</label>
+                        <input type="number"
+                               th:field="*{memoria}"
+                               min="1"
+                               required>
+                    </div>
+
+                    <div class="field half">
+                        <label for="merevlemez">
+                            Merevlemez (GB)
+                        </label>
+                        <input type="number"
+                               th:field="*{merevlemez}"
+                               min="1"
+                               required>
+                    </div>
+
+                    <div class="field half">
+                        <label for="videovezerlo">
+                            Videovezérlő
+                        </label>
+                        <input type="text"
+                               th:field="*{videovezerlo}"
+                               required>
+                    </div>
+
+                    <div class="field half">
+                        <label for="ar">Ár (Ft)</label>
+                        <input type="number"
+                               th:field="*{ar}"
+                               min="0"
+                               required>
+                    </div>
+
+                    <div class="field half">
+                        <label for="db">Darabszám</label>
+                        <input type="number"
+                               th:field="*{db}"
+                               min="0"
+                               required>
+                    </div>
+
+                    <div class="field half">
+                        <label for="processzor">
+                            Processzor
+                        </label>
+
+                        <select th:field="*{processzor}"
+                                required>
+
+                            <option value="">
+                                Válassz processzort
+                            </option>
+
+                            <option
+                                    th:each="p : ${processzorok}"
+                                    th:value="${p.id}"
+                                    th:text="${p.gyarto + ' ' + p.tipus}">
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="field half">
+                        <label for="oprendszer">
+                            Operációs rendszer
+                        </label>
+
+                        <select th:field="*{oprendszer}"
+                                required>
+
+                            <option value="">
+                                Válassz operációs rendszert
+                            </option>
+
+                            <option
+                                    th:each="op : ${oprendszerek}"
+                                    th:value="${op.id}"
+                                    th:text="${op.nev}">
+                            </option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <ul class="actions">
+                    <li>
+                        <button type="submit"
+                                class="primary">
+                            Mentés
+                        </button>
+                    </li>
+
+                    <li>
+                        <a th:href="@{/crud}"
+                           class="button">
+                            Mégse
+                        </a>
+                    </li>
+                </ul>
+
+            </form>
+
+        </article>
+
+    </div>
+
+    <footer id="footer">
+        <p class="copyright">
+            Takács Péter OE09T3 - Csizik Dávid IVHVX8
+        </p>
+    </footer>
+
+</div>
+
+<div id="bg"></div>
+
+<script th:src="@{/assets/js/jquery.min.js}"></script>
+<script th:src="@{/assets/js/browser.min.js}"></script>
+<script th:src="@{/assets/js/breakpoints.min.js}"></script>
+<script th:src="@{/assets/js/util.js}"></script>
+<script th:src="@{/assets/js/main.js}"></script>
+
+<script>
+    window.addEventListener("load", function () {
+        const mainEl = document.getElementById("main");
+        const artEl = document.getElementById("form-content");
+
+        mainEl.style.display = "block";
+        artEl.classList.add("active");
+        artEl.style.display = "block";
+    });
+</script>
+
+<div th:replace="~{fragments/back-to-top-button :: backToTop}"></div>
+
+</body>
+</html>

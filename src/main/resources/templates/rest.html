@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>REST API</title>
+
+    <link rel="stylesheet"
+          th:href="@{/assets/css/main.css}">
+
+    <noscript>
+        <link rel="stylesheet"
+              th:href="@{/assets/css/noscript.css}">
+    </noscript>
+
+    <style>
+        #main article {
+            width: 90vw !important;
+            max-width: 1000px !important;
+        }
+
+        pre {
+            max-height: 450px;
+            overflow: auto;
+            padding: 1rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body class="is-preload">
+
+<div id="wrapper">
+
+    <header id="header">
+        <div class="content">
+            <div class="inner">
+                <h1>REST</h1>
+                <p>ReNew Kft. – RESTful API</p>
+            </div>
+        </div>
+
+        <nav th:replace="~{menu :: menu}"></nav>
+    </header>
+
+    <div id="main" style="display: block;">
+
+        <article id="rest-content"
+                 class="active"
+                 style="display: block;">
+
+            <h2>RESTful API</h2>
+
+            <p>
+                Az API segítségével a notebookok
+                adatai JSON formátumban érhetők el.
+                Az adatok módosításához admin
+                jogosultság szükséges.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Metódus</th>
+                        <th>Végpont</th>
+                        <th>Funkció</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr>
+                        <td>GET</td>
+                        <td>/api/gepek</td>
+                        <td>Összes notebook lekérése</td>
+                    </tr>
+
+                    <tr>
+                        <td>GET</td>
+                        <td>/api/gepek/{id}</td>
+                        <td>Egy notebook lekérése</td>
+                    </tr>
+
+                    <tr>
+                        <td>POST</td>
+                        <td>/api/gepek</td>
+                        <td>Új notebook hozzáadása</td>
+                    </tr>
+
+                    <tr>
+                        <td>PUT</td>
+                        <td>/api/gepek/{id}</td>
+                        <td>Notebook módosítása</td>
+                    </tr>
+
+                    <tr>
+                        <td>DELETE</td>
+                        <td>/api/gepek/{id}</td>
+                        <td>Notebook törlése</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <button type="button"
+                    onclick="getGepek()">
+                Notebookok lekérése
+            </button>
+
+            <br><br>
+
+            <pre id="result">Itt jelennek meg az adatok.</pre>
+
+        </article>
+
+    </div>
+
+    <footer id="footer">
+        <p class="copyright">
+            Takács Péter OE09T3 - Csizik Dávid IVHVX8
+        </p>
+    </footer>
+
+</div>
+
+<div id="bg"></div>
+
+<script th:src="@{/assets/js/jquery.min.js}"></script>
+<script th:src="@{/assets/js/browser.min.js}"></script>
+<script th:src="@{/assets/js/breakpoints.min.js}"></script>
+<script th:src="@{/assets/js/util.js}"></script>
+<script th:src="@{/assets/js/main.js}"></script>
+
+<script th:inline="javascript">
+
+    const apiUrl = /*[[@{/api/gepek}]]*/ '/api/gepek';
+
+    async function getGepek() {
+
+        const result = document.getElementById("result");
+
+        try {
+            const response = await fetch(apiUrl);
+
+            if (!response.ok) {
+                throw new Error("HTTP " + response.status);
+            }
+
+            const data = await response.json();
+
+            result.textContent =
+                JSON.stringify(data, null, 2);
+
+        } catch (error) {
+            result.textContent =
+                "Hiba történt: " + error.message;
+        }
+    }
+
+    window.addEventListener("load", function () {
+        const mainEl = document.getElementById("main");
+        const artEl = document.getElementById("rest-content");
+
+        mainEl.style.display = "block";
+        artEl.classList.add("active");
+        artEl.style.display = "block";
+    });
+
+</script>
+
+<div th:replace="~{fragments/back-to-top-button :: backToTop}"></div>
+
+</body>
+</html>

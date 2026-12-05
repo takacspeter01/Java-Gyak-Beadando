@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>CRUD - Notebookok kezelése</title>
+
+    <link rel="stylesheet"
+          th:href="@{/assets/css/main.css}">
+
+    <noscript>
+        <link rel="stylesheet"
+              th:href="@{/assets/css/noscript.css}">
+    </noscript>
+
+    <style>
+        #main article {
+            width: 95vw !important;
+            max-width: 1450px !important;
+        }
+
+        table th, table td {
+            padding: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .edit-link {
+            color: #80c4ff;
+        }
+
+        .delete-button {
+            color: #ff8080 !important;
+            padding: 0 0.7rem;
+        }
+    </style>
+</head>
+
+<body class="is-preload">
+
+<div id="wrapper">
+
+    <header id="header">
+        <div class="content">
+            <div class="inner">
+                <h1>CRUD</h1>
+                <p>ReNew Kft. – Notebookok kezelése</p>
+            </div>
+        </div>
+
+        <nav th:replace="~{menu :: menu}"></nav>
+    </header>
+
+    <div id="main" style="display: block;">
+
+        <article id="crud-content"
+                 class="active"
+                 style="display: block;">
+
+            <h2>Notebookok kezelése</h2>
+
+            <a th:href="@{/crud/new}"
+               class="button primary">
+                Új notebook hozzáadása
+            </a>
+
+            <br><br>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Gyártó</th>
+                        <th>Típus</th>
+                        <th>Kijelző</th>
+                        <th>Memória</th>
+                        <th>Merevlemez</th>
+                        <th>Videovezérlő</th>
+                        <th>Ár (Ft)</th>
+                        <th>Processzor</th>
+                        <th>Operációs rendszer</th>
+                        <th>Db</th>
+                        <th>Műveletek</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="g : ${gepek}">
+
+                        <td th:text="${g.id}"></td>
+                        <td th:text="${g.gyarto}"></td>
+                        <td th:text="${g.tipus}"></td>
+                        <td th:text="${g.kijelzo}"></td>
+                        <td th:text="${g.memoria}"></td>
+                        <td th:text="${g.merevlemez}"></td>
+                        <td th:text="${g.videovezerlo}"></td>
+                        <td th:text="${g.ar}"></td>
+
+                        <td th:text="${g.processzor != null
+                            ? g.processzor.gyarto + ' '
+                            + g.processzor.tipus : '-'}">
+                        </td>
+
+                        <td th:text="${g.oprendszer != null
+                            ? g.oprendszer.nev : '-'}">
+                        </td>
+
+                        <td th:text="${g.db}"></td>
+
+                        <td>
+                            <a class="edit-link"
+                               th:href="@{/crud/edit/{id}(id=${g.id})}">
+                                Szerkesztés
+                            </a>
+
+                            <form
+                                    th:action="@{/crud/delete/{id}(id=${g.id})}"
+                                    method="post"
+                                    style="margin: 0;"
+                                    onsubmit="return confirm('Biztosan törlöd ezt a notebookot?');">
+
+                                <button type="submit"
+                                        class="delete-button">
+                                    Törlés
+                                </button>
+
+                            </form>
+                        </td>
+
+                    </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <footer id="footer">
+        <p class="copyright">
+            Takács Péter OE09T3 - Csizik Dávid IVHVX8
+        </p>
+    </footer>
+
+</div>
+
+<div id="bg"></div>
+
+<script th:src="@{/assets/js/jquery.min.js}"></script>
+<script th:src="@{/assets/js/browser.min.js}"></script>
+<script th:src="@{/assets/js/breakpoints.min.js}"></script>
+<script th:src="@{/assets/js/util.js}"></script>
+<script th:src="@{/assets/js/main.js}"></script>
+
+<script>
+    window.addEventListener("load", function () {
+        const mainEl = document.getElementById("main");
+        const artEl = document.getElementById("crud-content");
+
+        mainEl.style.display = "block";
+        artEl.classList.add("active");
+        artEl.style.display = "block";
+    });
+</script>
+
+<div th:replace="~{fragments/back-to-top-button :: backToTop}"></div>
+
+</body>
+</html>

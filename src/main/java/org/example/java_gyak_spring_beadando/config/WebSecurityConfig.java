@@ -10,6 +10,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.http.HttpMethod;
 
 @Configuration
 public class WebSecurityConfig {
@@ -46,10 +47,19 @@ public class WebSecurityConfig {
             throws Exception {
         http
                 .authenticationProvider(authenticationProvider())
+                .httpBasic(basic -> {})
+                .csrf(csrf -> csrf.ignoringRequestMatchers(
+                        request -> request.getServletPath().startsWith("/api/")
+                                && request.getHeader("Authorization") != null
+                                && request.getHeader("Authorization")
+                                .startsWith("Basic ")
+                ))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.GET,"/api/gepek", "/api/gepek/**").permitAll()
+                        .requestMatchers("/api/**").hasRole("ADMIN")
                         .requestMatchers("/", "/register", "/login", "/contact", "/database", "/diagram", "/rest", "/css/**", "/js/**", "/images/**", "/assets/**").permitAll()
                         .requestMatchers("/user").hasAnyRole("USER", "ADMIN")
-                        .requestMatchers("/admin").hasRole("ADMIN")
+                        .requestMatchers("/admin", "/crud", "/crud/**").hasRole("ADMIN")
                         .anyRequest()
                         .authenticated()
                 )
