@@ -2,12 +2,22 @@ package org.example.java_gyak_spring_beadando;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 
 @SpringBootApplication
-public class JavaGyakSpringBeadandoApplication {
+public class JavaGyakSpringBeadandoApplication
+        extends SpringBootServletInitializer {
 
-    public static void main(String[] args) {
-        SpringApplication.run(JavaGyakSpringBeadandoApplication.class, args);
+    @Override
+    protected SpringApplicationBuilder configure(
+            SpringApplicationBuilder application) {
+        return application.sources(
+                JavaGyakSpringBeadandoApplication.class);
     }
 
+    public static void main(String[] args) {
+        SpringApplication.run(
+                JavaGyakSpringBeadandoApplication.class, args);
+    }
 }
